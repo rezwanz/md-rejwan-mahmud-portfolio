@@ -3,7 +3,7 @@ import { ArrowRight, Mail } from "lucide-react";
 import { socialLinks } from "../data/content";
 import { useTypewriter } from "../hooks/useTypewriter";
 import { useI18n } from "../hooks/useI18n";
-import { socialIconMap } from "../lib/social-icons";
+import SocialIconLink from "./SocialIconLink";
 // import AuroraArcs from "./AuroraArcs";
 
 /** Hand-drawn style wavy line shown under the hero intro. */
@@ -112,21 +112,9 @@ export default function Hero() {
             {t("hero.find_me")}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-4">
-            {socialLinks.map((link) => {
-              const Icon = socialIconMap[link.icon];
-              return (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target={link.icon === "mail" ? undefined : "_blank"}
-                  rel="noreferrer"
-                  aria-label={link.label}
-                  className="rounded-full border border-border-light p-2.5 text-text-light/70 transition-colors hover:border-primary hover:text-primary dark:border-border dark:text-text/70"
-                >
-                  <Icon size={18} />
-                </a>
-              );
-            })}
+            {socialLinks.map((link) => (
+              <SocialIconLink key={link.label} link={link} />
+            ))}
           </div>
         </motion.div>
       </div>
