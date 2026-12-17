@@ -6,6 +6,10 @@ import { useI18n } from "../hooks/useI18n";
 import { socialIconMap } from "../lib/social-icons";
 // import AuroraArcs from "./AuroraArcs";
 
+/** Hand-drawn style wavy line shown under the hero intro. */
+const SQUIGGLE_PATH =
+  "M2 9 Q7.25 1 12.5 9 T23 9 T33.5 9 T44 9 T54.5 9 T65 9 T75.5 9 T86 9 T96.5 9 T107 9 T117.5 9 T128 9 T138.5 9 T149 9";
+
 export default function Hero() {
   const { t, tList } = useI18n();
   const role = useTypewriter(tList("hero.roles"));
@@ -26,22 +30,14 @@ export default function Hero() {
       {/*<AuroraArcs />*/}
 
       <div className="mx-auto max-w-6xl">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="font-mono-accent text-sm text-primary"
-        >
-          {t("hero.greeting")}
-        </motion.p>
-
         <motion.h1
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="mt-3 font-heading text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl"
+          transition={{ duration: 0.5 }}
+          className="font-heading text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl"
         >
-          {t("common.name")}
+          {t("hero.greeting")}{" "}
+          <span className="text-gradient">{t("common.name")}</span>!
         </motion.h1>
 
         <motion.p
@@ -62,6 +58,24 @@ export default function Hero() {
         >
           {t("hero.tagline")}
         </motion.p>
+
+        <svg
+          aria-hidden
+          viewBox="0 0 151 18"
+          fill="none"
+          className="mt-6 h-[18px] w-[151px] text-primary"
+        >
+          <motion.path
+            d={SQUIGGLE_PATH}
+            stroke="currentColor"
+            strokeWidth={3}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 1, delay: 0.35, ease: "easeInOut" }}
+          />
+        </svg>
 
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -92,23 +106,28 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.5 }}
-          className="mt-10 flex items-center gap-4"
+          className="mt-10"
         >
-          {socialLinks.map((link) => {
-            const Icon = socialIconMap[link.icon];
-            return (
-              <a
-                key={link.label}
-                href={link.href}
-                target={link.icon === "mail" ? undefined : "_blank"}
-                rel="noreferrer"
-                aria-label={link.label}
-                className="rounded-full border border-border-light p-2.5 text-text-light/70 transition-colors hover:border-primary hover:text-primary dark:border-border dark:text-text/70"
-              >
-                <Icon size={18} />
-              </a>
-            );
-          })}
+          <p className="font-heading text-base font-semibold text-text-light dark:text-text">
+            {t("hero.find_me")}
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-4">
+            {socialLinks.map((link) => {
+              const Icon = socialIconMap[link.icon];
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target={link.icon === "mail" ? undefined : "_blank"}
+                  rel="noreferrer"
+                  aria-label={link.label}
+                  className="rounded-full border border-border-light p-2.5 text-text-light/70 transition-colors hover:border-primary hover:text-primary dark:border-border dark:text-text/70"
+                >
+                  <Icon size={18} />
+                </a>
+              );
+            })}
+          </div>
         </motion.div>
       </div>
     </section>

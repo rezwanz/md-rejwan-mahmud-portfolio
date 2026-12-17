@@ -25,12 +25,13 @@ const en = {
 
   // ── Hero ──────────────────────────────────────────────────────────────────
   hero: {
-    greeting: "Hi, my name is",
+    greeting: "Hi, I'm",
     roles: ["Software Engineer", "Backend Engineer", "Full-Stack Developer"],
     tagline:
       "I build scalable SaaS, ERP, CRM, and business applications with a focus on backend architecture, database performance, and reliable delivery.",
     cta_projects: "View Projects",
     cta_contact: "Contact Me",
+    find_me: "Find me on",
   },
 
   // ── About ─────────────────────────────────────────────────────────────────
